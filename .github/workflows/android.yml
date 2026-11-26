@@ -47,7 +47,9 @@ jobs:
         run: gradle testDebugUnitTest --no-daemon --stacktrace
 
       - name: Android Lint
-        run: gradle lintDebug --no-daemon
+        run: |
+          gradle lintDebug --no-daemon
+          cat app/build/reports/lint-results-debug.txt || true
 
       - name: Build APKs and App Bundle
         env:
