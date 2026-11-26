@@ -683,6 +683,7 @@ class MainActivity : AppCompatActivity() {
         return super.dispatchGenericMotionEvent(ev)
     }
 
+    @SuppressLint("InlinedApi") // KEYCODE_REFRESH simply never arrives on Android 8.x
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val code = event.keyCode
         val keyboard = event.device?.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC
