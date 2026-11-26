@@ -59,7 +59,7 @@
         <item name="strokeWidth">2dp</item>
     </style>
 
-    <style name="Widget.Qitv.RailButton">
+    <style name="Widget.Qitv.RailButton" parent="">
         <item name="android:layout_width">@dimen/rail_button</item>
         <item name="android:layout_height">@dimen/rail_button</item>
         <item name="android:layout_marginTop">3dp</item>
