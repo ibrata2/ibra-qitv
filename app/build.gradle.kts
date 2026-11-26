@@ -75,6 +75,8 @@ android {
         checkReleaseBuilds = false
         htmlReport = true
         xmlReport = false
+        textReport = true
+        textOutput = file("stdout")
     }
 
     testOptions {
