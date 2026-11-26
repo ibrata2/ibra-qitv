@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_home">Home</string>
+    <string name="action_back">Back</string>
+    <string name="action_forward">Forward</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_fullscreen">Fullscreen</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_exit">Exit</string>
+    <string name="action_menu">Menu</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_return">Go back</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_show_page">Show server page</string>
+    <string name="tv_menu_hint">Long-press Back to open the control menu</string>
+    <string name="action_open">Open</string>
+
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="download_blocked">Downloads are not allowed inside the app</string>
+    <string name="popup_blocked">A pop-up was blocked</string>
+    <string name="link_blocked">An unsafe link was blocked</string>
+    <string name="external_link_title">Open external link?</string>
+    <string name="external_link_message">This link leaves the site and will open in your browser:\n%1$s</string>
+    <string name="no_app_for_link">No app can open this link</string>
+
+    <string name="demo_mode_message">Safe demonstration mode: the website will not open until you read and accept the safety notice.</string>
+    <string name="safety_review">Read safety notice</string>
+    <string name="safety_title">Safety notice</string>
+    <string name="safety_message">This app shows wolfin.app/tv as it is and hosts no content itself.\n\n• The site is run by an anonymous operator, and the licensing of its channels and films could not be verified.\n• ESET has blocked this domain before. A clean VirusTotal result is not a guarantee, especially when the scanner received HTTP 403.\n• The app enforces encrypted connections, rejects invalid SSL certificates, and blocks downloads, pop-ups and file access.\n\nBy continuing you accept that you use the site at your own risk.</string>
+    <string name="safety_accept">I agree, continue</string>
+
+    <string name="err_no_internet_title">No internet connection</string>
+    <string name="err_no_internet_msg">Check Wi-Fi or mobile data, then try again.</string>
+    <string name="err_unavailable_title">Website unavailable</string>
+    <string name="err_unavailable_msg">The server did not respond. It may be down or under maintenance.</string>
+    <string name="err_403_title">Access denied (403)</string>
+    <string name="err_403_msg">The server refused the request. The app does not bypass server restrictions; the site may be blocked in your region or require sign-in.</string>
+    <string name="err_404_title">Page not found (404)</string>
+    <string name="err_404_msg">The link changed or was removed. Go back home.</string>
+    <string name="err_502_title">Bad gateway (502)</string>
+    <string name="err_502_msg">The site\'s server is not responding correctly. Try again shortly.</string>
+    <string name="err_timeout_title">Connection timed out</string>
+    <string name="err_timeout_msg">The connection is too slow or the server is busy.</string>
+    <string name="err_ssl_title">Invalid security certificate</string>
+    <string name="err_ssl_msg">The connection was stopped to protect you. The app never ignores certificate errors.</string>
+    <string name="err_video_title">Video can\'t be played</string>
+    <string name="err_video_msg">This video format is not supported on this device or is protected.</string>
+    <string name="err_security_title">Security warning</string>
+    <string name="err_security_msg">Google Safe Browsing flagged this page as dangerous, so it was not opened.</string>
+
+    <string name="car_parked_title">Video while parked only</string>
+    <string name="car_parked_message">For your safety, play video only while the car is parked. Is the car parked now?</string>
+    <string name="car_parked_yes">Yes, parked</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="cat_general">General</string>
+    <string name="cat_display">Display</string>
+    <string name="cat_data">Data &amp; privacy</string>
+    <string name="cat_about">About</string>
+    <string name="pref_language">Language</string>
+    <string name="pref_dark">Dark theme</string>
+    <string name="pref_profile">Device profile</string>
+    <string name="pref_orientation">Screen orientation</string>
+    <string name="pref_scale">Interface size</string>
+    <string name="pref_scale_summary">75% to 200% — scales text and buttons</string>
+    <string name="pref_video_fit">Fullscreen video display</string>
+    <string name="pref_restore">Restore last page on start</string>
+    <string name="pref_clear_cache">Clear website cache</string>
+    <string name="pref_clear_cookies">Clear cookies and browsing data</string>
+    <string name="pref_reset">Restore default settings</string>
+    <string name="pref_version">App version</string>
+    <string name="pref_developer">Developed by Ibrahim Al-Khazraji</string>
+    <string name="pref_developer_summary">IBRA PROGRAM</string>
+    <string name="pref_site">My apps website</string>
+    <string name="pref_telegram">Telegram</string>
+    <string name="pref_tiktok">TikTok</string>
+    <string name="pref_github">GitHub repository</string>
+    <string name="pref_update">Check for updates</string>
+    <string name="pref_update_summary">Opens the latest release page</string>
+    <string name="cleared_cache">Cache cleared</string>
+    <string name="cleared_cookies">Cookies and browsing data cleared</string>
+    <string name="reset_done">Default settings restored</string>
+    <string name="reset_confirm">Reset all settings to their defaults?</string>
+    <string name="clear_cookies_confirm">You will be signed out of the site. Continue?</string>
+
+    <string name="profile_auto">Automatic</string>
+    <string name="profile_mobile">Mobile</string>
+    <string name="profile_tablet">Tablet</string>
+    <string name="profile_tv">TV</string>
+    <string name="profile_car">Car display</string>
+    <string name="profile_desktop">Desktop &amp; mouse</string>
+
+    <string name="orientation_auto">Automatic</string>
+    <string name="orientation_landscape">Landscape</string>
+    <string name="orientation_portrait">Portrait</string>
+
+    <string name="fit_auto">Automatic fit</string>
+    <string name="fit_fit">Fit screen</string>
+    <string name="fit_original">Original aspect ratio</string>
+    <string name="fit_zoom">Zoom to fill (crops edges)</string>
+    <string name="fit_fullscreen">Fullscreen</string>
+</resources>

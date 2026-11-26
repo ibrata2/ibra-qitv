@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">IBRA QITV</string>
+
+    <string name="action_home">الرئيسية</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_forward">تقدّم</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_fullscreen">ملء الشاشة</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_exit">خروج</string>
+    <string name="action_menu">القائمة</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_return">رجوع</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_show_page">الصفحة كما أرسلها الخادم</string>
+    <string name="tv_menu_hint">اضغط مطولاً على زر الرجوع لفتح قائمة التحكم</string>
+    <string name="action_open">فتح</string>
+
+    <string name="press_back_again">اضغط رجوع مرة ثانية للخروج</string>
+    <string name="download_blocked">التنزيل من داخل التطبيق غير مسموح</string>
+    <string name="popup_blocked">تم منع نافذة منبثقة</string>
+    <string name="link_blocked">تم منع رابط غير آمن</string>
+    <string name="external_link_title">فتح رابط خارجي؟</string>
+    <string name="external_link_message">هذا الرابط خارج الموقع وسيفتح في متصفح الجهاز:\n%1$s</string>
+    <string name="no_app_for_link">لا يوجد تطبيق يفتح هذا الرابط</string>
+
+    <string name="demo_mode_message">الوضع التجريبي الآمن: لن يتم فتح الموقع حتى تقرأ ملاحظة الأمان وتوافق عليها.</string>
+    <string name="safety_review">قراءة ملاحظة الأمان</string>
+    <string name="safety_title">ملاحظة أمان قبل الفتح</string>
+    <string name="safety_message">هذا التطبيق يعرض الموقع wolfin.app/tv كما هو، ولا يستضيف أي محتوى.\n\n• الموقع يديره شخص مجهول الهوية، ولم نستطع التحقق من ترخيص القنوات والأفلام المعروضة فيه.\n• برنامج ESET حظر هذا النطاق سابقاً. نتيجة VirusTotal النظيفة ليست ضماناً، خصوصاً إذا كان الفاحص قد حصل على خطأ 403.\n• التطبيق يفرض اتصالاً مشفّراً، ويرفض شهادات SSL غير الصالحة، ويمنع التنزيلات والنوافذ المنبثقة وفتح الملفات.\n\nبالمتابعة أنت تقرّ بأنك تستخدم الموقع على مسؤوليتك.</string>
+    <string name="safety_accept">أوافق وأتابع</string>
+
+    <string name="err_no_internet_title">لا يوجد اتصال بالإنترنت</string>
+    <string name="err_no_internet_msg">تأكد من اتصال الواي فاي أو البيانات ثم أعد المحاولة.</string>
+    <string name="err_unavailable_title">الموقع غير متاح حالياً</string>
+    <string name="err_unavailable_msg">لم يستجب الخادم. قد يكون متوقفاً أو تحت الصيانة.</string>
+    <string name="err_403_title">الوصول مرفوض (403)</string>
+    <string name="err_403_msg">الخادم رفض الطلب. التطبيق لا يتجاوز قيود الخادم؛ قد يكون الموقع محجوباً في منطقتك أو يحتاج تسجيل دخول.</string>
+    <string name="err_404_title">الصفحة غير موجودة (404)</string>
+    <string name="err_404_msg">الرابط تغيّر أو حُذف. ارجع للرئيسية.</string>
+    <string name="err_502_title">خطأ في البوابة (502)</string>
+    <string name="err_502_msg">خادم الموقع لا يستجيب بشكل صحيح. حاول بعد قليل.</string>
+    <string name="err_timeout_title">انتهت مهلة الاتصال</string>
+    <string name="err_timeout_msg">الاتصال بطيء جداً أو الخادم مشغول.</string>
+    <string name="err_ssl_title">شهادة الأمان غير صالحة</string>
+    <string name="err_ssl_msg">تم إيقاف الاتصال لحمايتك. لن يتجاهل التطبيق أخطاء الشهادات.</string>
+    <string name="err_video_title">تعذّر تشغيل الفيديو</string>
+    <string name="err_video_msg">صيغة الفيديو غير مدعومة على هذا الجهاز أو محمية بنظام حماية.</string>
+    <string name="err_security_title">تحذير أمني</string>
+    <string name="err_security_msg">صنّف Google Safe Browsing هذه الصفحة كخطرة، فتم إيقاف فتحها.</string>
+
+    <string name="car_parked_title">مشاهدة الفيديو عند التوقف فقط</string>
+    <string name="car_parked_message">لسلامتك، شغّل الفيديو فقط والسيارة متوقفة. هل السيارة متوقفة الآن؟</string>
+    <string name="car_parked_yes">نعم، متوقفة</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="cat_general">عام</string>
+    <string name="cat_display">العرض</string>
+    <string name="cat_data">البيانات والخصوصية</string>
+    <string name="cat_about">حول</string>
+    <string name="pref_language">اللغة</string>
+    <string name="pref_dark">الوضع الداكن</string>
+    <string name="pref_profile">نمط الجهاز</string>
+    <string name="pref_orientation">اتجاه الشاشة</string>
+    <string name="pref_scale">حجم الواجهة</string>
+    <string name="pref_scale_summary">من 75% إلى 200% — يغيّر حجم النص والأزرار</string>
+    <string name="pref_video_fit">عرض الفيديو بملء الشاشة</string>
+    <string name="pref_restore">استعادة آخر صفحة عند الفتح</string>
+    <string name="pref_clear_cache">مسح ذاكرة الموقع المؤقتة</string>
+    <string name="pref_clear_cookies">مسح الكوكيز وبيانات التصفح</string>
+    <string name="pref_reset">استعادة الإعدادات الافتراضية</string>
+    <string name="pref_version">إصدار التطبيق</string>
+    <string name="pref_developer">برمجة وتطوير ابراهيم الخزرجي</string>
+    <string name="pref_developer_summary">IBRA PROGRAM</string>
+    <string name="pref_site">موقع تطبيقاتي</string>
+    <string name="pref_telegram">تيليكرام</string>
+    <string name="pref_tiktok">تيك توك</string>
+    <string name="pref_github">مستودع GitHub</string>
+    <string name="pref_update">التحقق من وجود تحديث</string>
+    <string name="pref_update_summary">يفتح صفحة آخر إصدار</string>
+    <string name="cleared_cache">تم مسح الذاكرة المؤقتة</string>
+    <string name="cleared_cookies">تم مسح الكوكيز وبيانات التصفح</string>
+    <string name="reset_done">تمت استعادة الإعدادات الافتراضية</string>
+    <string name="reset_confirm">هل تريد إرجاع كل الإعدادات للوضع الافتراضي؟</string>
+    <string name="clear_cookies_confirm">سيتم تسجيل خروجك من الموقع. متابعة؟</string>
+
+    <string name="profile_auto">تلقائي</string>
+    <string name="profile_mobile">موبايل</string>
+    <string name="profile_tablet">تابلت</string>
+    <string name="profile_tv">تلفزيون</string>
+    <string name="profile_car">شاشة سيارة</string>
+    <string name="profile_desktop">حاسبة وماوس</string>
+
+    <string name="orientation_auto">تلقائي</string>
+    <string name="orientation_landscape">أفقي</string>
+    <string name="orientation_portrait">عمودي</string>
+
+    <string name="fit_auto">ملاءمة تلقائية</string>
+    <string name="fit_fit">ملاءمة الشاشة</string>
+    <string name="fit_original">النسبة الأصلية</string>
+    <string name="fit_zoom">تكبير لملء الشاشة (قص الحواف)</string>
+    <string name="fit_fullscreen">ملء الشاشة</string>
+</resources>

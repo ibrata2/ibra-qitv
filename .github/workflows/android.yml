@@ -1,0 +1,112 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      # Release signing key is optional and lives ONLY in GitHub Actions secrets.
+      - name: Prepare signing key (if configured)
+        env:
+          QITV_KEYSTORE_BASE64: ${{ secrets.QITV_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$QITV_KEYSTORE_BASE64" ]; then
+            echo "$QITV_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/qitv.jks"
+            echo "QITV_KEYSTORE_FILE=$RUNNER_TEMP/qitv.jks" >> "$GITHUB_ENV"
+            echo "SIGNING=release key (from secrets)" >> "$GITHUB_ENV"
+          else
+            echo "SIGNING=temporary CI key (no release key configured)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Unit tests
+        run: gradle testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Android Lint
+        run: gradle lintDebug --no-daemon
+
+      - name: Build APKs and App Bundle
+        env:
+          QITV_KEYSTORE_PASSWORD: ${{ secrets.QITV_KEYSTORE_PASSWORD }}
+          QITV_KEY_ALIAS: ${{ secrets.QITV_KEY_ALIAS }}
+          QITV_KEY_PASSWORD: ${{ secrets.QITV_KEY_PASSWORD }}
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Collect deliverables
+        run: |
+          VER=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"(.*)".*/\1/')
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          A=app/build/outputs/apk/release
+          ls -la "$A"
+          mkdir -p out
+          cp "$A/app-universal-release.apk"   "out/IBRA-QITV-v${VER}-universal.apk"
+          cp "$A/app-arm64-v8a-release.apk"   "out/IBRA-QITV-v${VER}-arm64.apk"
+          cp "$A/app-armeabi-v7a-release.apk" "out/IBRA-QITV-v${VER}-armeabi-v7a.apk"
+          cp "$A/app-x86_64-release.apk"      "out/IBRA-QITV-v${VER}-x86_64.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "out/IBRA-QITV-v${VER}.aab"
+          (cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          {
+            echo "### IBRA QITV v${VER}"
+            echo "Signing: ${SIGNING}"
+            echo '```'; ls -la out; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IBRA-QITV-v${{ env.VER }}
+          path: out/*
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            app/build/reports/tests/
+          if-no-files-found: ignore
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: IBRA QITV v${{ env.VER }}
+          make_latest: true
+          files: out/*
+          body: |
+            IBRA QITV v${{ env.VER }} — Android / Android TV / car screens
+            - واجهة عربية وإنجليزية، كشف تلقائي لنوع الجهاز
+            - دعم ريموت التلفزيون والماوس والكيبورد واللمس
+            - شاشات خطأ واضحة، حماية الاتصال، منع التنزيلات والنوافذ المنبثقة
+            Universal APK يعمل على كل الأجهزة. التوقيع: ${{ env.SIGNING }}
+            برمجة وتطوير ابراهيم الخزرجي
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4

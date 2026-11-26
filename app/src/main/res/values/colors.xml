@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="qitv_red">#E0102A</color>
+    <color name="qitv_red_dark">#8E0618</color>
+    <color name="qitv_red_glow">#55E0102A</color>
+    <color name="qitv_black">#050506</color>
+    <color name="qitv_background">#F4F2F3</color>
+    <color name="qitv_surface">#FFFFFF</color>
+    <color name="qitv_on_background">#141416</color>
+    <color name="qitv_on_background_muted">#5A5A60</color>
+    <color name="qitv_glass">#CCFFFFFF</color>
+    <color name="qitv_glass_stroke">#33141416</color>
+    <color name="qitv_focus">#FFE0102A</color>
+    <color name="qitv_hero_top">#FFF7E8EA</color>
+    <color name="qitv_hero_bottom">#FFF4F2F3</color>
+    <color name="qitv_splash">#121214</color>
+</resources>

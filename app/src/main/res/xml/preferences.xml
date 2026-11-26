@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/cat_general" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="language" app:title="@string/pref_language"
+            app:entries="@array/language_entries" app:entryValues="@array/language_values"
+            app:defaultValue="ar" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="dark_theme" app:title="@string/pref_dark"
+            app:defaultValue="true" app:iconSpaceReserved="false" />
+        <SwitchPreferenceCompat
+            app:key="restore_last_page" app:title="@string/pref_restore"
+            app:defaultValue="true" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_display" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="display_profile" app:title="@string/pref_profile"
+            app:entries="@array/profile_entries" app:entryValues="@array/profile_values"
+            app:defaultValue="auto" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <ListPreference
+            app:key="orientation" app:title="@string/pref_orientation"
+            app:entries="@array/orientation_entries" app:entryValues="@array/orientation_values"
+            app:defaultValue="auto" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+        <SeekBarPreference
+            app:key="ui_scale" app:title="@string/pref_scale" app:summary="@string/pref_scale_summary"
+            app:min="75" android:max="200" app:seekBarIncrement="5" app:defaultValue="100"
+            app:showSeekBarValue="true" app:iconSpaceReserved="false" />
+        <ListPreference
+            app:key="video_fit" app:title="@string/pref_video_fit"
+            app:entries="@array/fit_entries" app:entryValues="@array/fit_values"
+            app:defaultValue="auto" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_data" app:iconSpaceReserved="false">
+        <Preference app:key="clear_cache" app:title="@string/pref_clear_cache" app:iconSpaceReserved="false" />
+        <Preference app:key="clear_cookies" app:title="@string/pref_clear_cookies" app:iconSpaceReserved="false" />
+        <Preference app:key="reset_defaults" app:title="@string/pref_reset" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/cat_about" app:iconSpaceReserved="false">
+        <Preference app:key="developer" app:title="@string/pref_developer"
+            app:summary="@string/pref_developer_summary" app:selectable="false" app:iconSpaceReserved="false" />
+        <Preference app:key="site" app:title="@string/pref_site"
+            app:summary="ibraprogram.netlify.app" app:iconSpaceReserved="false" />
+        <Preference app:key="telegram" app:title="@string/pref_telegram"
+            app:summary="t.me/ibraprogram" app:iconSpaceReserved="false" />
+        <Preference app:key="tiktok" app:title="@string/pref_tiktok"
+            app:summary="ibraprogram" app:iconSpaceReserved="false" />
+        <Preference app:key="github" app:title="@string/pref_github"
+            app:summary="ibrata2/ibra-qitv" app:iconSpaceReserved="false" />
+        <Preference app:key="check_update" app:title="@string/pref_update"
+            app:summary="@string/pref_update_summary" app:iconSpaceReserved="false" />
+        <Preference app:key="version" app:title="@string/pref_version"
+            app:selectable="false" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

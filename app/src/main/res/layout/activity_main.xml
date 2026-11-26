@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/qitv_background">
+
+    <!-- The website, edge to edge. Insets are applied as padding in code. -->
+    <FrameLayout
+        android:id="@+id/webHolder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <WebView
+            android:id="@+id/web"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/qitv_background"
+            android:focusable="true"
+            android:focusableInTouchMode="true" />
+    </FrameLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:indeterminate="false"
+        android:visibility="gone"
+        app:indicatorColor="@color/qitv_red"
+        app:trackColor="@android:color/transparent"
+        app:trackThickness="3dp" />
+
+    <!-- Safe demonstration mode: shown until the user accepts the safety notice. -->
+    <LinearLayout
+        android:id="@+id/gateView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hero"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_logo_full" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/app_name"
+            android:textAppearance="@style/TextAppearance.Qitv.Title" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:maxWidth="520dp"
+            android:text="@string/demo_mode_message"
+            android:textAppearance="@style/TextAppearance.Qitv.Body" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/gateContinue"
+            style="@style/Widget.Qitv.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/safety_review" />
+    </LinearLayout>
+
+    <!-- Native error screen: never an unexplained black screen. -->
+    <LinearLayout
+        android:id="@+id/errorView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_hero"
+        android:clickable="true"
+        android:focusable="false"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/errorIcon"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_error"
+            app:tint="@color/qitv_red" />
+
+        <TextView
+            android:id="@+id/errorTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.Qitv.Title" />
+
+        <TextView
+            android:id="@+id/errorMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:maxWidth="560dp"
+            android:textAppearance="@style/TextAppearance.Qitv.Body" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/errorRetry"
+                style="@style/Widget.Qitv.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="6dp"
+                android:text="@string/action_retry" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/errorBack"
+                style="@style/Widget.Qitv.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="6dp"
+                android:text="@string/action_return" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/errorShowPage"
+                style="@style/Widget.Qitv.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="6dp"
+                android:text="@string/action_show_page"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/errorExit"
+                style="@style/Widget.Qitv.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="6dp"
+                android:text="@string/action_exit" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Collapsible control rail (start edge, mirrors automatically in RTL). -->
+    <LinearLayout
+        android:id="@+id/rail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_glass"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="6dp"
+        android:visibility="gone">
+
+        <ImageButton android:id="@+id/btnHome" style="@style/Widget.Qitv.RailButton"
+            android:contentDescription="@string/action_home" android:src="@drawable/ic_home" />
+        <ImageButton android:id="@+id/btnBack" style="@style/Widget.Qitv.RailButton"
+            android:contentDescription="@string/action_back" android:src="@drawable/ic_back" />
+        <ImageButton android:id="@+id/btnForward" style="@style/Widget.Qitv.RailButton"
+            android:contentDescription="@string/action_forward" android:src="@drawable/ic_forward" />
+        <ImageButton android:id="@+id/btnRefresh" style="@style/Widget.Qitv.RailButton"
+            android:contentDescription="@string/action_refresh" android:src="@drawable/ic_refresh" />
+        <ImageButton android:id="@+id/btnFullscreen" style="@style/Widget.Qitv.RailButton"
+            android:contentDescription="@string/action_fullscreen" android:src="@drawable/ic_fullscreen" />
+        <ImageButton android:id="@+id/btnSettings" style="@style/Widget.Qitv.RailButton"
+            android:contentDescription="@string/action_settings" android:src="@drawable/ic_settings" />
+        <ImageButton android:id="@+id/btnExit" style="@style/Widget.Qitv.RailButton"
+            android:contentDescription="@string/action_exit" android:src="@drawable/ic_exit" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/railHandle"
+        style="@style/Widget.Qitv.RailButton"
+        android:layout_gravity="start|top"
+        android:layout_margin="10dp"
+        android:alpha="0.85"
+        android:background="@drawable/bg_handle"
+        android:contentDescription="@string/action_menu"
+        android:src="@drawable/ic_menu" />
+
+    <!-- Fullscreen video surface supplied by the website player. -->
+    <FrameLayout
+        android:id="@+id/fullscreenContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        android:visibility="gone" />
+</FrameLayout>
