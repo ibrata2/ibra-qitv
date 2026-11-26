@@ -8,7 +8,7 @@ Every push to `main` builds the app on GitHub Actions. Open **Actions → Androi
 - `IBRA-QITV-v1.0.0.aab` — App Bundle for Google Play
 - `SHA256SUMS.txt`
 
-Pushing a tag `v*` (e.g. `v1.0.0`) also publishes a GitHub Release with these files attached.
+Every push to `main` also publishes (or updates) the GitHub Release `v<versionName>` with these files attached.
 
 > The app has no native code, so the per-ABI APKs contain the same code as the universal one; they are produced because they were requested.
 
